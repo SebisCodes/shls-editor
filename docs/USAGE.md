@@ -23,9 +23,11 @@ your documents stay there unless you send them somewhere yourself.
   keys added, duplicated, moved and removed, and every record of the section follows (a new
   key gets the value `-` in every record).
 - The editor reads SHLS exactly as the reference SHLSDecoder does and lists problems with
-  their line: a record with more or fewer values than the key block, indentation that is not
-  a whole level, tabs, a missing or extra blank line after a key block, a key twice, lines
-  the decoder ignores.
+  their line and column: a record with more or fewer values than the key block, indentation
+  that is not a whole level, tabs, a missing or extra blank line after a key block, a key
+  twice, a section line without a key block (also a value written without indentation), an
+  indented first line, lines the decoder ignores. A wavy line marks the exact place (the tab,
+  the indentation, the key, the value); a click on a problem selects it in the code.
 - **Tidy up** lays the document out as the reference SHLSEncoder does (it asks first when
   that would read back as different data).
 - Convert: JSON exactly as SHLSDecoder gives it, YAML, CSV (one section as a table), JSON

@@ -15,10 +15,10 @@
  */
 
 import { state, areas } from './state.js?v=3';
-import { TEMPLATE_SYNTAX } from './template-lines.js?v=1';
+import { TEMPLATE_SYNTAX } from './template-lines.js?v=2';
 import { createRows } from './view-rows.js?v=3';
 import { getPlaceId, getRowPlace } from './view-path.js?v=2';
-import { buildExampleView, getTemplateLine, findViewLine, isViewLineCopied } from './records-examples.js?v=1';
+import { buildExampleView, getTemplateLine, findViewLine, isViewLineCopied } from './records-examples.js?v=2';
 
 /** The view that shows the template filled with the examples. */
 export const EXAMPLE_VIEW = 'example';

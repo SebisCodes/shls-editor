@@ -10,7 +10,7 @@
  * syntax the model is exactly the one of parseModel().
  */
 
-import { parseModel, getProblemOrder } from './shls.js?v=8';
+import { parseModel, getProblemOrder } from './shls.js?v=9';
 import { getTemplateSyntax, getTemplateNameByAddress, getTemplateTags, checkTemplateSections, hasOnlySectionTags } from './template-tags.js?v=2';
 
 /** The template syntax the address asks for with ?template=, or null. */
@@ -65,8 +65,8 @@ export function parseCodeModel(code, syntax = TEMPLATE_SYNTAX) {
 }
 
 /**
- * Returns the placeholder errors of the code with their lines: sections left open, stray or
- * misplaced end tags and tags with a sign outside the syntax.
+ * Returns the placeholder errors of the code with their lines and the range of their tag: sections
+ * left open, stray or misplaced end tags and tags with a sign outside the syntax.
  * @param {string} code - the code.
  * @param {import('./template-tags.js').TemplateSyntax} syntax - the syntax.
  * @returns {import('./shls.js').ShlsProblem[]} the errors, in the order of the code.
@@ -75,7 +75,23 @@ function getTemplateProblems(code, syntax) {
     const problems = checkTemplateSections(code, syntax);
     if (!problems.length) return [];
     const lineStarts = getLineStarts(code);
-    return problems.map(problem => ({ line: findLineIndex(lineStarts, problem.pos), kind: 'error', msg: problem.msg }));
+    const tagEnds = new Map(getTemplateTags(code, syntax).map(tag => [tag.start, tag.end]));
+    return problems.map(problem => buildTemplateProblem(problem, lineStarts, tagEnds.get(problem.pos)));
+}
+
+/**
+ * Builds the problem of a placeholder error with its line and the range of its tag on that line.
+ * @param {import('./template-tags.js').TemplateProblem} problem - the placeholder error.
+ * @param {number[]} lineStarts - where each line starts, in order.
+ * @param {number|undefined} tagEnd - the offset after the tag, undefined when no tag starts there.
+ * @returns {import('./shls.js').ShlsProblem} the problem.
+ */
+function buildTemplateProblem(problem, lineStarts, tagEnd) {
+    const line = findLineIndex(lineStarts, problem.pos);
+    const column = problem.pos - lineStarts[line];
+    const lineEnd = line + 1 < lineStarts.length ? lineStarts[line + 1] - 1 : Infinity;
+    const end = problem.end ?? tagEnd;
+    return { line, kind: 'error', msg: problem.msg, column, ...(end != null && end <= lineEnd && { endColumn: end - lineStarts[line] }) };
 }
 
 /**

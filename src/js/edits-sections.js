@@ -3,10 +3,10 @@
  * records, and the records of another SHLS text appended to the sections of the same name.
  */
 
-import { getRecordLines, getIndent } from './shls.js?v=8';
-import { parseCodeModel } from './template-lines.js?v=1';
+import { getRecordLines, getIndent } from './shls.js?v=9';
+import { parseCodeModel } from './template-lines.js?v=2';
 import { NO_VALUE, getSection } from './edits-lines.js?v=3';
-import { getRecordAddEdit } from './edits-records.js?v=4';
+import { getRecordAddEdit } from './edits-records.js?v=5';
 
 /** The name of a new section. */
 const DEFAULT_SECTION = 'Section';

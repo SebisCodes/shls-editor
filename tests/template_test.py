@@ -17,7 +17,7 @@
   edits       edits of the records view (a value, a key, records added, copied and removed, a record with a nested
               section, a section) keep the template whole and every other tag as written; an edit that would
               leave a section open is held back
-  unit        control lines are passed over when the indentation unit is found
+  unit        control lines are passed over when the indentation unit is found; a section line with no key block is a note
   large       8000 control lines in a key block and 8000 placeholder errors are read quickly
   option off  the model is exactly the plain one of shls.js
   examples    the example view: values, a list once per example row, a hidden section and its inverted
@@ -222,7 +222,8 @@ total = edited['edited'][7].split('\n')
 check_that(total[total.index('  {{/items}}') + 1] == ' -', 'a key added after a nested key gets its value after the section of the nested list')
 
 print('-- indentation unit and large templates')
-check_that(get_problems(unit) == [], f'a control line is passed over when the indentation unit is found ({get_problems(unit)})')
+check_that([problem[:2] for problem in get_problems(unit)] == [(0, 'warn')] and 'has no key block' in get_problems(unit)[0][2],
+           f'a control line is passed over when the indentation unit is found, the section without keys is a note ({get_problems(unit)})')
 started = time.monotonic()
 large_keys, large_errors = run_report([{'code': LARGE_KEYS, 'template': 'mustache'}, {'code': LARGE_ERRORS, 'template': 'mustache'}])
 seconds = time.monotonic() - started

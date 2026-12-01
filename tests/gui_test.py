@@ -4,7 +4,7 @@
     python tests/gui_test.py
 
 Checks the records view (sections, key blocks, records, folding, path,
-search), code <-> view, highlighting, problems with their line, the side
+search), code <-> view, highlighting, problems with their line and column, the side
 panel (record form, insert, convert with the token counter, outline),
 templates, My documents, opening JSON / YAML / CSV / JSON Lines files,
 AI links (also &mode=add), export, the phone layout and a template
@@ -201,13 +201,13 @@ with sync_playwright() as pw:
     page.wait_for_timeout(200)
     check_that(' 1299.99\n false\n' in get_state(page, 'S.code'), 'Undo takes both back')
 
-    # --- Problems with their line ---
+    # --- Problems with their line, column and range ---
     set_code(page, 'S\n a\n b\n c\n\n 1\n 2\n 3\n\n 4\n 5\n\n 7\n 8\n 9\n')
     msgs = get_state(page, 'S.problems.map(p => (p.line + 1) + ":" + p.msg)')
     check_that(any(m.startswith('14:') and '2 of 3 values' in m for m in msgs) and any(m.startswith('13:') and 'blank line inside a record' in m for m in msgs), 'a record with a value too few is found: ' + str(msgs))
-    check_that('Line 13' in page.inner_text('#code-error'), 'problems are listed with their line')
-    page.locator('#code-error [data-prob]').filter(has_text='missing in the data').first.click()
-    check_that(page.evaluate('document.activeElement.id') == 'code' and get_code_selection(page) == ' 8', 'clicking a problem goes to its line')
+    check_that('Line 13, column 2' in page.inner_text('#code-error'), 'problems are listed with their line and column')
+    page.locator('#code-error [data-prob]').filter(has_text='add the values of its last keys').first.click()
+    check_that(page.evaluate('document.activeElement.id') == 'code' and get_code_selection(page) == '8', 'clicking a problem selects its range in the code')
     set_code(page, 'S\n  a\n   b\n\n  1\n  2\n')
     check_that(any('not a whole level' in p for p in get_state(page, 'S.problems.map(p => p.msg)')), 'indentation that is not a whole level')
     set_code(page, 'S\n Name\n Price\n Lamp\n 19.90\n')

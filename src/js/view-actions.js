@@ -11,13 +11,13 @@
  */
 
 import { openConfirmation } from './dialogs.js?v=5';
-import * as edits from './edits.js?v=9';
+import * as edits from './edits.js?v=10';
 import { state, areas, CANNOT_READ, showToast, translate, findSection } from './state.js?v=3';
-import { setCode, addPendingHistoryStep } from './history.js?v=5';
-import { showRowInCode } from './code-view.js?v=5';
-import { renderNode } from './node-panel.js?v=5';
-import { isTemplateEditWhole, TEMPLATE_EDIT_MESSAGE } from './template-lines.js?v=1';
-import { getTemplateRow, getTemplateRows, getExampleEditRefusal, getSelectedTemplatePlace, selectTemplatePlace, EXAMPLE_EDIT_MESSAGE } from './records-views.js?v=1';
+import { setCode, addPendingHistoryStep } from './history.js?v=6';
+import { showRowInCode } from './code-view.js?v=6';
+import { renderNode } from './node-panel.js?v=6';
+import { isTemplateEditWhole, TEMPLATE_EDIT_MESSAGE } from './template-lines.js?v=2';
+import { getTemplateRow, getTemplateRows, getExampleEditRefusal, getSelectedTemplatePlace, selectTemplatePlace, EXAMPLE_EDIT_MESSAGE } from './records-views.js?v=2';
 
 /** The message when a value's line breaks became spaces. */
 const VALUE_LINES_JOINED = 'SHLS values have one line - the line breaks became spaces';

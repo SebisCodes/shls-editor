@@ -5,20 +5,20 @@
  * "My documents", replacing text and showing a line. Every change is one undo step.
  */
 
-import { formatJson, convertFromJs } from './shls.js?v=8';
-import { getValueEdit, getRecordAddEdit } from './edits.js?v=9';
+import { formatJson, convertFromJs } from './shls.js?v=9';
+import { getValueEdit, getRecordAddEdit } from './edits.js?v=10';
 import { getPathText } from './view-path.js?v=2';
 import { store } from './files.js?v=8';
 import { BLANK } from './samples.js?v=3';
 import { state, areas, ui, AI_DOCUMENT, findSection } from './state.js?v=3';
 import { formatCount } from './util.js?v=3';
-import { setCode } from './history.js?v=5';
-import { showCodePosition } from './code-view.js?v=5';
+import { setCode } from './history.js?v=6';
+import { showCodePosition } from './code-view.js?v=6';
 import { getLinePosition } from './text-position.js?v=3';
-import { getCodeEdit, showEditError, writeCodeEdit } from './view-actions.js?v=5';
-import { selectRowAtCursor } from './view-bar.js?v=5';
-import { openDocument, createDocument } from './documents.js?v=5';
-import { getSelectedTemplateRow } from './records-views.js?v=1';
+import { getCodeEdit, showEditError, writeCodeEdit } from './view-actions.js?v=6';
+import { selectRowAtCursor } from './view-bar.js?v=6';
+import { openDocument, createDocument } from './documents.js?v=6';
+import { getSelectedTemplateRow } from './records-views.js?v=2';
 
 /** The indentation of the JSON that get_records returns, in spaces. */
 const JSON_INDENT = 2;
@@ -42,11 +42,21 @@ const PATH_STEP = /\[(\d+)\](?:\.([^.[\]]+))?/g;
  */
 
 /**
- * Returns the problems with 1-based lines.
- * @returns {Array<{line: number, kind: string, msg: string}>} the problems.
+ * Returns the problems with 1-based lines and, where the check knows it, the 1-based column where
+ * the problem's range starts.
+ * @returns {Array<{line: number, column?: number, kind: string, msg: string}>} the problems.
  */
 export function getProblemList() {
-    return state.problems.map(problem => ({ ...problem, line: problem.line + 1 }));
+    return state.problems.map(problem => ({ line: problem.line + 1, ...(problem.column != null && { column: problem.column + 1 }), kind: problem.kind, msg: problem.msg }));
+}
+
+/**
+ * Returns the place of a problem of getProblemList() as text.
+ * @param {{line: number, column?: number}} problem - the problem with 1-based line and column.
+ * @returns {string} "line L" or "line L, column C".
+ */
+export function formatProblemLine(problem) {
+    return `line ${problem.line}${problem.column ? `, column ${problem.column}` : ''}`;
 }
 
 /**
@@ -60,7 +70,7 @@ export function getPromptState() {
         code: state.code, name: state.name, files: store.getSortedEntries().map(entry => entry.name),
         sel: state.code.slice(ui.ta.selectionStart, ui.ta.selectionEnd),
         path: selected ? getPathText(selected) : '',
-        problems: getProblemList().map(problem => `line ${problem.line}: ${problem.msg}`),
+        problems: getProblemList().map(problem => `${formatProblemLine(problem)}: ${problem.msg}`),
         context: areas.sync?.getContext() || null,
     };
 }

@@ -18,7 +18,7 @@
  * It works on strings only, so it runs in Node as well.
  */
 
-import { parseModel } from './shls.js?v=8';
+import { parseModel } from './shls.js?v=9';
 import { expandTemplate, getCodeOffsetByViewOffset, getCopiedCodeRange } from './template-expansion.js?v=2';
 
 /** A run of white space inside a fill (line breaks of every kind included). */

@@ -6,12 +6,12 @@
  */
 
 import { state, ui, getElement } from './state.js?v=3';
-import { TEMPLATE_SYNTAX } from './template-lines.js?v=1';
-import { writeCodeRange } from './code-input.js?v=5';
-import { addHistoryStep, addPendingHistoryStep } from './history.js?v=5';
-import { renderRecordsView } from './model.js?v=5';
+import { TEMPLATE_SYNTAX } from './template-lines.js?v=2';
+import { writeCodeRange } from './code-input.js?v=6';
+import { addHistoryStep, addPendingHistoryStep } from './history.js?v=6';
+import { renderRecordsView } from './model.js?v=6';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
-import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './records-views.js?v=1';
+import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './records-views.js?v=2';
 
 /** The box, once connected. */
 let placeholderBox = null;

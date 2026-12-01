@@ -3,12 +3,12 @@
  * problems and keys; a click selects the section in the view and its line in the code.
  */
 
-import { escapeHtml } from './shls.js?v=8';
+import { escapeHtml } from './shls.js?v=9';
 import { state, areas, ui, NARROW_SCREEN, translate } from './state.js?v=3';
 import { formatCount } from './util.js?v=3';
-import { showRowInCode } from './code-view.js?v=5';
-import { showPane } from './layout.js?v=5';
-import { selectTemplatePlace } from './records-views.js?v=1';
+import { showRowInCode } from './code-view.js?v=6';
+import { showPane } from './layout.js?v=6';
+import { selectTemplatePlace } from './records-views.js?v=2';
 
 /**
  * Draws the outline of the sections.

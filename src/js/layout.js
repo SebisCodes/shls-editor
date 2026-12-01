@@ -6,11 +6,11 @@
 
 import { openDialog } from './dialogs.js?v=5';
 import { state, ui, getElement, getElements, getClamped } from './state.js?v=3';
-import { syncScroll } from './code-view.js?v=5';
-import { saveToStorage } from './storage.js?v=5';
-import { renderNode } from './node-panel.js?v=5';
-import { renderConvert } from './convert-panel.js?v=5';
-import { renderOutline } from './outline-panel.js?v=5';
+import { syncScroll } from './code-view.js?v=6';
+import { saveToStorage } from './storage.js?v=6';
+import { renderNode } from './node-panel.js?v=6';
+import { renderConvert } from './convert-panel.js?v=6';
+import { renderOutline } from './outline-panel.js?v=6';
 
 /** The smallest share of the width the code takes. */
 const MIN_SPLIT = 0.15;

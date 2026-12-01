@@ -6,15 +6,15 @@
  * encoder writes data only, which leaves out the control lines.
  */
 
-import { parseShls, formatShls, formatJson } from './shls.js?v=8';
-import { formatJsonText, formatRecordsText } from './convert.js?v=9';
-import { convertToYaml } from './yaml-text.js?v=4';
-import { convertToCsv, convertToJsonl } from './table-text.js?v=3';
+import { parseShls, formatShls, formatJson } from './shls.js?v=9';
+import { formatJsonText, formatRecordsText } from './convert.js?v=10';
+import { convertToYaml } from './yaml-text.js?v=5';
+import { convertToCsv, convertToJsonl } from './table-text.js?v=4';
 import { openConfirmation } from './dialogs.js?v=5';
 import { state, areas, CANNOT_READ, NO_SECTIONS, showToast, translate, findSection } from './state.js?v=3';
-import { setCode } from './history.js?v=5';
-import { hasTemplateTags, TEMPLATE_FORMAT_MESSAGE } from './template-lines.js?v=1';
-import { getCurrentSection, getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=1';
+import { setCode } from './history.js?v=6';
+import { hasTemplateTags, TEMPLATE_FORMAT_MESSAGE } from './template-lines.js?v=2';
+import { getCurrentSection, getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=2';
 
 /** The indentation of the indented JSON, in spaces. */
 const JSON_INDENT = 2;

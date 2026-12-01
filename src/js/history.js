@@ -5,11 +5,11 @@
  */
 
 import { state, areas, ui, getElement, showToast } from './state.js?v=3';
-import { updateModel } from './model.js?v=5';
-import { renderCode } from './code-view.js?v=5';
-import { saveToStorage } from './storage.js?v=5';
-import { renderNode } from './node-panel.js?v=5';
-import { getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=1';
+import { updateModel } from './model.js?v=6';
+import { renderCode } from './code-view.js?v=6';
+import { saveToStorage } from './storage.js?v=6';
+import { renderNode } from './node-panel.js?v=6';
+import { getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=2';
 
 /** The most undo steps a document keeps. */
 const MAX_HISTORY_STEPS = 300;

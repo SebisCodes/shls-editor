@@ -15,6 +15,8 @@
  *   4. return { last() }, when an agent last used a tool (for the AI status in aistatus.js).
  */
 
+import { formatProblemLine } from './agent-api.js?v=6';
+
 const FORMAT = 'SHLS';
 /** The name of the document argument of set_document and new_file. */
 const ARG = 'shls';
@@ -27,7 +29,7 @@ const TIME_LENGTH = 16;
  * @typedef {object} McpEditor
  * @property {function(): void} [onUse] - a tool was called.
  * @property {function(): object} getState - what the agent sees: name, code, selection and path.
- * @property {function(): Array<{line: number, kind: string, msg: string}>} getProblems - the problems.
+ * @property {function(): Array<{line: number, column?: number, kind: string, msg: string}>} getProblems - the problems (1-based line and column).
  * @property {function(string): object} getRecords - a section's records: { text } or { error }.
  * @property {function(string, *): object} setValue - changes a value by its path: { path } or { error }.
  * @property {function(string, object, number): object} addRecord - adds a record: { path } or { error }.
@@ -210,12 +212,12 @@ function createTools(editor) {
     }
 
     /**
-     * get_problems: the problems with line and kind.
+     * get_problems: the problems with line, column and kind.
      * @returns {Promise<string>} the answer for the agent.
      */
     async function getProblems() {
         const problems = editor.getProblems();
-        return problems.length ? problems.map(problem => `line ${problem.line} (${problem.kind}): ${problem.msg}`).join('\n') : 'No problems.';
+        return problems.length ? problems.map(problem => `${formatProblemLine(problem)} (${problem.kind}): ${problem.msg}`).join('\n') : 'No problems.';
     }
 
     /**

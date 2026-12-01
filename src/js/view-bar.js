@@ -4,15 +4,15 @@
  * of the selection, and the code cursor that marks its record, key or value in the view.
  */
 
-import { createView } from './view.js?v=12';
+import { createView } from './view.js?v=13';
 import { getPathText } from './view-path.js?v=2';
 import { state, areas, ui, NARROW_SCREEN, getElement, showToast, translate } from './state.js?v=3';
-import { showRowInCode, showLineBand } from './code-view.js?v=5';
+import { showRowInCode, showLineBand } from './code-view.js?v=6';
 import { getLineIndex } from './text-position.js?v=3';
-import { renderNode } from './node-panel.js?v=5';
-import { editInView, runViewAction } from './view-actions.js?v=5';
-import { showPane } from './layout.js?v=5';
-import { getViewLine } from './records-views.js?v=1';
+import { renderNode } from './node-panel.js?v=6';
+import { editInView, runViewAction } from './view-actions.js?v=6';
+import { showPane } from './layout.js?v=6';
+import { getViewLine } from './records-views.js?v=2';
 
 /** The pause after typing in the search before it searches, in milliseconds. */
 const SEARCH_DELAY = 160;

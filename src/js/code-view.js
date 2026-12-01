@@ -4,12 +4,13 @@
  * sections).
  */
 
-import { highlight, escapeHtml } from './shls.js?v=8';
+import { highlight, escapeHtml } from './shls.js?v=9';
 import { state, areas, ui, LINE_HEIGHT, NARROW_SCREEN, formatSize } from './state.js?v=3';
 import { formatCount } from './util.js?v=3';
 import { getLineIndex, getColumnIndex, getLineStart, getLineEnd } from './text-position.js?v=3';
-import { updateHistoryButtons } from './history.js?v=5';
-import { getTemplateLines } from './records-views.js?v=1';
+import { updateHistoryButtons } from './history.js?v=6';
+import { buildMarksHtml, getProblemRangesByLine } from './problem-marks.js?v=1';
+import { getTemplateLines } from './records-views.js?v=2';
 
 /** Longer code is shown without highlighting, so typing stays fast. */
 const MAX_HIGHLIGHT_LENGTH = 600000;
@@ -58,16 +59,15 @@ export function renderCode() {
 }
 
 /**
- * Gives lines with problems a colored background (an error wins over a note on the same line).
+ * Draws the problem marks: a colored background behind each line with a problem (an error wins
+ * over a note on the same line) and a wavy line under each problem's exact range.
  * @returns {void}
  */
 function renderMarks() {
-    const lines = state.code.split('\n');
-    const markByLine = new Map();
-    for (const problem of (state.hlModel || state.model)?.problems || []) {
-        if (!markByLine.has(problem.line) || problem.kind === 'error') markByLine.set(problem.line, problem.kind === 'error' ? 'err' : 'warn');
-    }
-    ui.marks.innerHTML = lines.map((line, index) => (markByLine.has(index) ? `<mark class="${markByLine.get(index)}">${escapeHtml(line || ' ')}</mark>` : escapeHtml(line))).join('\n') + '\n';
+    const code = state.code;
+    const found = (state.hlModel || state.model)?.problems || [];
+    const ranges = getProblemRangesByLine(code, found);
+    ui.marks.innerHTML = buildMarksHtml(code, found.map((problem, index) => ({ start: ranges[index].start, end: ranges[index].end, kind: problem.kind })));
 }
 
 /**

@@ -4,12 +4,12 @@
  * the indentation (SHLS indents with spaces only); Ctrl+Z and Ctrl+Y undo and redo.
  */
 
-import { parseCodeModel } from './template-lines.js?v=1';
+import { parseCodeModel } from './template-lines.js?v=2';
 import { state, areas, ui } from './state.js?v=3';
-import { renderCode, syncScroll } from './code-view.js?v=5';
-import { startModelUpdate } from './model.js?v=5';
-import { addHistoryStep, undo, redo } from './history.js?v=5';
-import { saveToStorage } from './storage.js?v=5';
+import { renderCode, syncScroll } from './code-view.js?v=6';
+import { startModelUpdate } from './model.js?v=6';
+import { addHistoryStep, undo, redo } from './history.js?v=6';
+import { saveToStorage } from './storage.js?v=6';
 
 /** Longer code is highlighted without reading it while typing. */
 const MAX_TYPING_MODEL_LENGTH = 300000;
