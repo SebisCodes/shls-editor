@@ -8,7 +8,7 @@ import { escapeHtml } from './shls.js?v=9';
 import { formatJsonText, getTokenCount } from './convert.js?v=10';
 import { saveFile, getSafeName } from './util.js?v=3';
 import { state, ui, JSON_SITE, COPIED, getElement, showToast, translate } from './state.js?v=3';
-import { getConversion, formatAsEncoder, CONVERSION_EXTENSIONS, MEDIA_TYPES } from './conversion.js?v=6';
+import { getConversion, formatAsEncoder, CONVERSION_EXTENSIONS, MEDIA_TYPES } from './conversion.js?v=7';
 import { getCurrentSection } from './records-views.js?v=2';
 
 /** The indentation of the indented JSON the tokens are counted for, in spaces. */

@@ -7,14 +7,14 @@
 
 import { parseCodeModel } from './template-lines.js?v=2';
 import { state, areas, ui } from './state.js?v=3';
-import { renderProblems } from './problems.js?v=6';
-import { renderNode } from './node-panel.js?v=6';
-import { renderConvertResult } from './convert-panel.js?v=6';
-import { renderOutline } from './outline-panel.js?v=6';
-import { renderCode } from './code-view.js?v=6';
+import { renderProblems } from './problems.js?v=7';
+import { renderNode } from './node-panel.js?v=7';
+import { renderConvertResult } from './convert-panel.js?v=7';
+import { renderOutline } from './outline-panel.js?v=7';
+import { renderCode } from './code-view.js?v=7';
 import { updateRecordsView, getViewModel, getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=2';
-import { showHits } from './view-bar.js?v=6';
-import { renderTemplateControls } from './template-panel.js?v=3';
+import { showHits } from './view-bar.js?v=7';
+import { renderTemplateControls } from './template-panel.js?v=4';
 
 /**
  * Reads the code into the model now and draws everything that shows it.

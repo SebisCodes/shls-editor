@@ -6,10 +6,10 @@
 
 import { openDialog } from './dialogs.js?v=5';
 import { areas, ui, TYPING_FIELDS, getElement } from './state.js?v=3';
-import { undo, redo } from './history.js?v=6';
-import { saveDocument, showExportDialog } from './export-dialog.js?v=6';
-import { selectSearchField } from './view-bar.js?v=6';
-import { setNewMenuOpen, isNewMenuOpen } from './documents.js?v=6';
+import { undo, redo } from './history.js?v=7';
+import { saveDocument, showExportDialog } from './export-dialog.js?v=7';
+import { selectSearchField } from './view-bar.js?v=7';
+import { setNewMenuOpen, isNewMenuOpen } from './documents.js?v=7';
 
 /**
  * Connects the shortcuts of the page.

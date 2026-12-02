@@ -5,9 +5,9 @@
 
 import { escapeHtml } from './shls.js?v=9';
 import { state, ui } from './state.js?v=3';
-import { runViewAction } from './view-actions.js?v=6';
-import { writeCodeRange } from './code-input.js?v=6';
-import { addHistoryStep } from './history.js?v=6';
+import { runViewAction } from './view-actions.js?v=7';
+import { writeCodeRange } from './code-input.js?v=7';
+import { addHistoryStep } from './history.js?v=7';
 
 /** The length of a date as YYYY-MM-DD. */
 const DATE_LENGTH = 10;

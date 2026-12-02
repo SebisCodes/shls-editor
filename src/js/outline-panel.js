@@ -6,8 +6,8 @@
 import { escapeHtml } from './shls.js?v=9';
 import { state, areas, ui, NARROW_SCREEN, translate } from './state.js?v=3';
 import { formatCount } from './util.js?v=3';
-import { showRowInCode } from './code-view.js?v=6';
-import { showPane } from './layout.js?v=6';
+import { showRowInCode } from './code-view.js?v=7';
+import { showPane } from './layout.js?v=7';
 import { selectTemplatePlace } from './records-views.js?v=2';
 
 /**

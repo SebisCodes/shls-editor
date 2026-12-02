@@ -7,10 +7,10 @@
 import { escapeHtml } from './shls.js?v=9';
 import { state, areas, ui, NARROW_SCREEN } from './state.js?v=3';
 import { formatCount } from './util.js?v=3';
-import { showCodePosition } from './code-view.js?v=6';
+import { showCodePosition } from './code-view.js?v=7';
 import { formatPlace, getProblemRange, getProblemRangesByLine } from './problem-marks.js?v=1';
-import { renderNode } from './node-panel.js?v=6';
-import { showPane } from './layout.js?v=6';
+import { renderNode } from './node-panel.js?v=7';
+import { showPane } from './layout.js?v=7';
 import { getViewLine } from './records-views.js?v=2';
 
 /** The most problems the list shows. */

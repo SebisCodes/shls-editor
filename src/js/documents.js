@@ -9,11 +9,11 @@ import { openConfirmation } from './dialogs.js?v=5';
 import { store } from './files.js?v=8';
 import { createFilesDialog } from './files-dialog.js?v=2';
 import { state, areas, ui, DEFAULT_NAME, STORAGE_FULL, historyByDocument, getElement, getElements, showToast } from './state.js?v=3';
-import { setCode, addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=6';
-import { saveToStorage } from './storage.js?v=6';
-import { renderNode } from './node-panel.js?v=6';
-import { renderConvert } from './convert-panel.js?v=6';
-import { openFilePicker } from './file-import.js?v=6';
+import { setCode, addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=7';
+import { saveToStorage } from './storage.js?v=7';
+import { renderNode } from './node-panel.js?v=7';
+import { renderConvert } from './convert-panel.js?v=7';
+import { openFilePicker } from './file-import.js?v=7';
 import { getSelectedTemplatePlace, selectTemplatePlace } from './records-views.js?v=2';
 
 const newButton = getElement('#btn-new'), newMenu = getElement('#new-menu');

@@ -15,7 +15,7 @@
  *   4. return { last() }, when an agent last used a tool (for the AI status in aistatus.js).
  */
 
-import { formatProblemLine } from './agent-api.js?v=6';
+import { formatProblemLine } from './agent-api.js?v=7';
 
 const FORMAT = 'SHLS';
 /** The name of the document argument of set_document and new_file. */

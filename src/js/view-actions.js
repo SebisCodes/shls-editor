@@ -13,9 +13,9 @@
 import { openConfirmation } from './dialogs.js?v=5';
 import * as edits from './edits.js?v=10';
 import { state, areas, CANNOT_READ, showToast, translate, findSection } from './state.js?v=3';
-import { setCode, addPendingHistoryStep } from './history.js?v=6';
-import { showRowInCode } from './code-view.js?v=6';
-import { renderNode } from './node-panel.js?v=6';
+import { setCode, addPendingHistoryStep } from './history.js?v=7';
+import { showRowInCode } from './code-view.js?v=7';
+import { renderNode } from './node-panel.js?v=7';
 import { isTemplateEditWhole, TEMPLATE_EDIT_MESSAGE } from './template-lines.js?v=2';
 import { getTemplateRow, getTemplateRows, getExampleEditRefusal, getSelectedTemplatePlace, selectTemplatePlace, EXAMPLE_EDIT_MESSAGE } from './records-views.js?v=2';
 

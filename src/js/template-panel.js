@@ -7,9 +7,9 @@
 
 import { state, ui, getElement } from './state.js?v=3';
 import { TEMPLATE_SYNTAX } from './template-lines.js?v=2';
-import { writeCodeRange } from './code-input.js?v=6';
-import { addHistoryStep, addPendingHistoryStep } from './history.js?v=6';
-import { renderRecordsView } from './model.js?v=6';
+import { writeCodeRange } from './code-input.js?v=7';
+import { addHistoryStep, addPendingHistoryStep } from './history.js?v=7';
+import { renderRecordsView } from './model.js?v=7';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
 import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './records-views.js?v=2';
 
